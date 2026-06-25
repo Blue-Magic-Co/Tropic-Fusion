@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Digital - Tropic Fusion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE MARCA --- */
+        :root {
+            --verde-principal: #6cb33e;
+            --verde-oscuro: #2e5c15;
+            --naranja: #f58220;
+            --amarillo: #fdbb13;
+            --blanco: #ffffff;
+            --fondo-tarjeta: rgba(255, 255, 255, 0.95);
+            --texto-principal: #2d3436;
+            --texto-secundario: #636e72;
+        }
+
+        /* --- BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--amarillo);
+            background-image: url('fondo-tropic.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--texto-principal);
+            padding-top: 185px; /* Espacio para el header fijo y el logo */
+            padding-bottom: 0px;
+        }
+
+        /* --- HEADER Y LOGO --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            padding-top: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--naranja);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .logo-img {
+            max-height: 80px; /* Ajusta este valor según el tamaño de tu logo */
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* --- MENÚ DESLIZABLE SUPERIOR --- */
+        .nav-scroll {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 5px 15px 5px 15px;
+            gap: 10px;
+            scrollbar-width: none; 
+        }
+        
+        .nav-scroll::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            background-color: var(--verde-principal);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active-btn, .nav-btn:hover {
+            background-color: var(--naranja);
+            transform: scale(1.05);
+        }
+
+        /* --- CAJAS DE PRODUCTOS (ESTILO ANTERIOR) --- */
+        main {
+            padding: 0 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: var(--fondo-tarjeta);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border-top: 5px solid var(--verde-principal);
+            scroll-margin-top: 180px; 
+        }
+
+        h2 {
+            color: var(--naranja);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--verde-oscuro);
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed var(--verde-principal);
+            padding-bottom: 5px;
+        }
+
+        /* --- LISTAS DE PRODUCTOS SIMPLES --- */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .item:last-child { border-bottom: none; }
+
+        .item-info { flex: 1; padding-right: 15px; }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--texto-principal);
+        }
+
+        .item-desc {
+            font-size: 12px;
+            color: var(--texto-secundario);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--verde-oscuro);
+            background: rgba(108, 179, 62, 0.15);
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        /* Listas en columnas (Bordes, Sabores) */
+        ul.simple-list {
+            list-style-type: none;
+            columns: 2;
+            column-gap: 20px;
+        }
+
+        ul.simple-list li {
+            font-size: 14px;
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+            color: var(--texto-principal);
+        }
+
+        ul.simple-list li::before {
+            content: '•';
+            color: var(--naranja);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--verde-oscuro);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 20px 20px 0 0;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        footer strong { color: var(--amarillo); font-size: 18px; display: block; margin-bottom: 10px;}
+        footer p { margin-bottom: 5px; color: #e2e8f0; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Tropic Fusion Logo" class="logo-img">
+        </div>
+        
+        <nav class="nav-scroll">
+            <a href="#bebidas" class="nav-btn active-btn">Solo Bebidas</a>
+            <a href="#micheladas" class="nav-btn">Micheladas</a>
+            <a href="#tropicfrutas" class="nav-btn">Tropicfrutas</a>
+            <a href="#antojos" class="nav-btn">Antojos</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="bebidas">
+            <h2>Solo Bebidas</h2>
+            
+            <h3>Cervezas</h3>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Costeñita</span></div>
+                <span class="item-price">$3.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Águila</span><span class="item-desc">Tradicional / Light</span></div>
+                <span class="item-price">$4.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Coronita</span></div>
+                <span class="item-price">$4.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Like</span><span class="item-desc">Manzana verde, Limón, Blueberry</span></div>
+                <span class="item-price">$5.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Heineken</span></div>
+                <span class="item-price">$5.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Corona</span></div>
+                <span class="item-price">$8.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Stella Artois</span></div>
+                <span class="item-price">$9.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Bretaña Hard Seltzer</span></div>
+                <span class="item-price">$9.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Smirnoff</span><span class="item-desc">Green Apple / Original</span></div>
+                <span class="item-price">$10.000</span>
+            </div>
+
+            <h3>Gaseosas</h3>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Quatro / Kola Román / Sprite / Soda</span></div>
+                <span class="item-price">$4.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Canada Dry</span></div>
+                <span class="item-price">$4.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Soda Hatsu</span></div>
+                <span class="item-price">$5.000</span>
+            </div>
+        </section>
+
+        <section id="micheladas">
+            <h2>Micheladas</h2>
+            <p style="text-align:center; font-size: 13px; color: var(--texto-secundario); margin-bottom: 15px;">Incluye gomita de aro, cinta agridulce, <strong>borde, sabor y fruta según tu elección</strong>.</p>
+            
+            <h3>Bordes para escarchar</h3>
+            <ul class="simple-list">
+                <li>Tajín</li>
+                <li>Chamoy</li>
+                <li>Chamoy-Tajín</li>
+                <li>Agridulce</li>
+                <li>Sal-Pimienta</li>
+                <li>Sal</li>
+                <li>Sal-Tajín</li>
+                <li>Dulce: (Maracuyá, Chicle, Frutos rojos, Fresa)</li>
+            </ul>
+
+            <h3>Sabores</h3>
+            <ul class="simple-list">
+                <li>Fresa</li>
+                <li>Maracuyá</li>
+                <li>Frutos rojos</li>
+                <li>Chicle</li>
+                <li>Natural (solo limón)</li>
+                <li>Mango biche (costo adicional $1.000)</li>
+            </ul>
+
+            <h3>Precios Cervezas Micheladas</h3>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Costeñita</span></div>
+                <span class="item-price">$12.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Águila (Tradicional/Light)</span></div>
+                <span class="item-price">$12.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Coronita / Like</span></div>
+                <span class="item-price">$14.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Heineken</span></div>
+                <span class="item-price">$15.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Corona</span></div>
+                <span class="item-price">$16.500</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Stella / Bretaña Hard Seltzer</span></div>
+                <span class="item-price">$17.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Smirnoff</span></div>
+                <span class="item-price">$17.500</span>
+            </div>
+
+            <h3>Precios Gaseosas Micheladas</h3>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Quatro / Kola / Sprite / Soda</span></div>
+                <span class="item-price">$11.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Canada Dry</span></div>
+                <span class="item-price">$12.000</span>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Soda Hatsu</span></div>
+                <span class="item-price">$13.000</span>
+            </div>
+        </section>
+
+        <section id="tropicfrutas">
+            <h2>Tropicfrutas</h2>
+            <div class="item" style="border: none; background: rgba(245, 130, 32, 0.1); padding: 15px; border-radius: 15px; margin-bottom: 10px;">
+                <div class="item-info">
+                    <span class="item-name" style="font-size: 18px; color: var(--naranja);">Fusiona 3 Frutas</span>
+                    <span class="item-desc">Todas llevan limón</span>
+                </div>
+                <span class="item-price" style="font-size: 18px; background: var(--naranja); color: white;">$15.000</span>
+            </div>
+            
+            <h3>Elige tus frutas</h3>
+            <ul class="simple-list">
+                <li>Manzana verde</li>
+                <li>Manzana roja</li>
+                <li>Mango</li>
+                <li>Mandarina</li>
+                <li>Piña</li>
+                <li>Pera</li>
+                <li>Fresa</li>
+                <li>De temporada</li>
+            </ul>
+
+            <h3>Para escarchar</h3>
+            <ul class="simple-list">
+                <li>Tajín</li>
+                <li>Chamoy tajín</li>
+                <li>Sal</li>
+                <li>Sal y pimienta</li>
+                <li>Sal y tajín</li>
+                <li>Pimienta</li>
+            </ul>
+        </section>
+
+        <section id="antojos">
+            <h2>Antojos</h2>
+            
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">Rodaja de piña con chamoy y tajín</span>
+                    <span class="item-desc">Opciones: Chamoy picante o dulce</span>
+                </div>
+                <span class="item-price">$7.000</span>
+            </div>
+            
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">Gomitas enchiladas</span>
+                    <span class="item-desc">Opciones: Chamoy picante o dulce</span>
+                </div>
+                <span class="item-price">$7.000</span>
+            </div>
+            
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">Combinada Chili</span>
+                    <span class="item-desc">Piña + Gomitas enchiladas</span>
+                </div>
+                <span class="item-price">$11.000</span>
+            </div>
+            
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">Combinada Juicy</span>
+                    <span class="item-desc">Combinación 2 frutas + 2 toppings</span>
+                </div>
+                <span class="item-price">$11.000</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>Tropic Fusion Micheladas</strong>
+        <p>📍 Calle 14#19-54 Barrio Santander</p>
+        <p>📞 Domicilios: 323 413 9727</p>
+    </footer>
+
+    <script>
+        // Animación simple para los botones del menú superior
+        const btns = document.querySelectorAll('.nav-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                btns.forEach(b => b.classList.remove('active-btn'));
+                this.classList.add('active-btn');
+                this.style.backgroundColor = 'var(--naranja)';
+            });
+        });
+    </script>
+</body>
+</html>
